@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clear Money Tools — Free Personal Finance Calculators</title>
+  <meta name="description" content="Simple math behind Clear Money Rules. Free, private, instant personal finance calculators for HYSA gap, cost of waiting, pay yourself first, and the 50% raise rule.">
+  <meta name="theme-color" content="#0F172A">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clear Money Tools — Free Personal Finance Calculators">
+  <meta property="og:description" content="Simple math behind Clear Money Rules. Free, private, instant — runs 100% in your browser.">
+  <meta property="og:url" content="https://real-guide-hub.github.io/clear-money-tools/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Clear Money Tools">
+  <meta name="twitter:description" content="Simple math behind Clear Money Rules. Free, private, instant — runs 100% in your browser.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <span class="brand-badge" aria-hidden="true">CM</span>
+        <div>
+          <h1 class="site-title">Clear Money Tools</h1>
+          <p class="site-subtitle">Simple math behind Clear Money Rules. Free, private, instant — runs 100% in your browser.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <nav class="tab-nav" role="tablist" aria-label="Finance Calculators">
+      <button type="button" class="tab-btn is-active" id="tab-btn-hysa" role="tab" aria-selected="true" aria-controls="panel-hysa" data-tool="hysa">
+        <span class="tab-kicker">Rule 01</span>
+        <span class="tab-label">HYSA Gap</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-delay" role="tab" aria-selected="false" aria-controls="panel-delay" data-tool="delay">
+        <span class="tab-kicker">Rule 02</span>
+        <span class="tab-label">Cost of Waiting</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-save" role="tab" aria-selected="false" aria-controls="panel-save" data-tool="save">
+        <span class="tab-kicker">Rule 03</span>
+        <span class="tab-label">Pay Yourself First</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-raise" role="tab" aria-selected="false" aria-controls="panel-raise" data-tool="raise">
+        <span class="tab-kicker">Rule 04</span>
+        <span class="tab-label">50% Raise Rule</span>
+      </button>
+    </nav>
+
+    <div class="toolbar">
+      <p class="toolbar-note">All calculations update live as you type. No sign-up, no tracking.</p>
+      <button type="button" class="copy-link-btn" id="copy-link-btn" aria-live="polite">Copy Link</button>
+    </div>
+
+    <!-- Tab 1: HYSA Gap -->
+    <section class="tool-panel is-active" id="panel-hysa" role="tabpanel" aria-labelledby="tab-btn-hysa" data-panel="hysa">
+      <div class="panel-header">
+        <h2>HYSA Savings Gap Calculator</h2>
+        <p>See how much interest you leave on the table by keeping cash in a regular bank account instead of a high-yield savings account.</p>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card input-card" onsubmit="return false;" aria-label="HYSA Savings Gap Inputs">
+          <div class="field">
+            <label for="hysa-balance">Savings Balance ($)</label>
+            <input id="hysa-balance" type="number" min="0" max="100000000" step="500" value="10000" inputmode="decimal">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="hysa-regular-apy">Regular Bank APY (%)</label>
+              <input id="hysa-regular-apy" type="number" min="0" max="50" step="0.1" value="0.4" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="hysa-high-apy">High-Yield Savings APY (%)</label>
+              <input id="hysa-high-apy" type="number" min="0" max="50" step="0.1" value="4.0" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <div class="range-label-row">
+              <label for="hysa-years">Time Horizon</label>
+              <output id="hysa-years-out" for="hysa-years">5 years</output>
+            </div>
+            <input id="hysa-years" type="range" min="1" max="10" step="1" value="5">
+            <div class="range-ticks" aria-hidden="true">
+              <span>1 yr</span>
+              <span>5 yrs</span>
+              <span>10 yrs</span>
+            </div>
+          </div>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="kpi-grid">
+            <div class="kpi-box kpi-highlight">
+              <span class="kpi-label">1st Year Interest Lost</span>
+              <strong class="kpi-value" id="hysa-gap-1y">$360</strong>
+              <span class="kpi-sub" id="hysa-sub-1y">Regular $40 vs HYSA $400</span>
+            </div>
+            <div class="kpi-box kpi-accent">
+              <span class="kpi-label" id="hysa-gap-ny-label">5-Year Interest Gap</span>
+              <strong class="kpi-value" id="hysa-gap-ny">$1,965</strong>
+              <span class="kpi-sub" id="hysa-sub-ny">Regular $202 vs HYSA $2,167</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 class="chart-title" id="hysa-chart-title">5-Year Interest Earned Comparison</h3>
+            <div class="bar-group">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Regular Bank</span>
+                  <strong id="hysa-bar-reg-val">$202</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-muted" id="hysa-bar-reg" style="width: 9%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>High-Yield Savings (HYSA)</span>
+                  <strong id="hysa-bar-high-val">$2,167</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-emerald" id="hysa-bar-high" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="insight-box" id="hysa-insight">Switching $10,000 from 0.4% to 4.0% APY earns $1,965 more in interest over 5 years.</p>
+        </div>
+      </div>
+
+      <div class="affiliate-slot" id="affiliate-slot-hysa" hidden></div>
+    </section>
+
+    <!-- Tab 2: Cost of Waiting -->
+    <section class="tool-panel" id="panel-delay" role="tabpanel" aria-labelledby="tab-btn-delay" data-panel="delay" hidden>
+      <div class="panel-header">
+        <h2>Cost of Waiting to Invest</h2>
+        <p>Compare starting today versus delaying by several years. Time in the market does most of the heavy lifting.</p>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card input-card" onsubmit="return false;" aria-label="Cost of Waiting Inputs">
+          <div class="field">
+            <label for="delay-monthly">Monthly Investment ($)</label>
+            <input id="delay-monthly" type="number" min="0" max="1000000" step="25" value="300" inputmode="decimal">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="delay-start-age">Start Age</label>
+              <input id="delay-start-age" type="number" min="10" max="90" step="1" value="25" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="delay-years">Delay Years</label>
+              <input id="delay-years" type="number" min="0" max="50" step="1" value="10" inputmode="numeric">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="delay-target-age">Target Age</label>
+              <input id="delay-target-age" type="number" min="15" max="100" step="1" value="65" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="delay-return">Expected Annual Return (%)</label>
+              <input id="delay-return" type="number" min="0" max="30" step="0.5" value="7.0" inputmode="decimal">
+            </div>
+          </div>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="kpi-grid kpi-grid-3">
+            <div class="kpi-box">
+              <span class="kpi-label" id="delay-start-label">Start at Age 25</span>
+              <strong class="kpi-value" id="delay-start-balance">$787,444</strong>
+              <span class="kpi-sub" id="delay-start-sub">40 years invested</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label" id="delay-wait-label">Wait Until Age 35</span>
+              <strong class="kpi-value" id="delay-wait-balance">$365,991</strong>
+              <span class="kpi-sub" id="delay-wait-sub">30 years invested</span>
+            </div>
+            <div class="kpi-box kpi-highlight">
+              <span class="kpi-label">Total Cost of Waiting</span>
+              <strong class="kpi-value" id="delay-cost">$421,453</strong>
+              <span class="kpi-sub" id="delay-cost-sub">10-year delay penalty</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 class="chart-title">Principal vs. Compound Growth</h3>
+            <div class="bar-group">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span id="delay-bar-start-label">Start Now (Age 25)</span>
+                  <strong id="delay-bar-start-val">$787,444</strong>
+                </div>
+                <div class="stacked-track" id="delay-stack-start">
+                  <div class="stacked-seg bar-navy" id="delay-seg-start-principal" style="width: 18%;"></div>
+                  <div class="stacked-seg bar-emerald" id="delay-seg-start-growth" style="width: 82%;"></div>
+                </div>
+                <div class="bar-caption" id="delay-cap-start">Principal $144,000 + Growth $643,444</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span id="delay-bar-wait-label">Wait 10 Years (Age 35)</span>
+                  <strong id="delay-bar-wait-val">$365,991</strong>
+                </div>
+                <div class="stacked-track" id="delay-stack-wait">
+                  <div class="stacked-seg bar-navy" id="delay-seg-wait-principal" style="width: 14%;"></div>
+                  <div class="stacked-seg bar-blue" id="delay-seg-wait-growth" style="width: 33%;"></div>
+                </div>
+                <div class="bar-caption" id="delay-cap-wait">Principal $108,000 + Growth $257,991</div>
+              </div>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="dot dot-navy"></i>Your Contributions</span>
+              <span class="legend-item"><i class="dot dot-emerald"></i>Compound Growth (Start Now)</span>
+              <span class="legend-item"><i class="dot dot-blue"></i>Compound Growth (Delayed)</span>
+            </div>
+          </div>
+
+          <p class="insight-box" id="delay-insight">Extra Cash Needed Later: waiting 10 years means investing $645/mo (+$345/mo extra) just to catch up.</p>
+        </div>
+      </div>
+
+      <div class="affiliate-slot" id="affiliate-slot-delay" hidden></div>
+    </section>
+
+    <!-- Tab 3: Pay Yourself First -->
+    <section class="tool-panel" id="panel-save" role="tabpanel" aria-labelledby="tab-btn-save" data-panel="save" hidden>
+      <div class="panel-header">
+        <h2>Pay Yourself First Calculator</h2>
+        <p>Automate your savings on payday before spending a dollar, then enjoy the rest guilt-free.</p>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card input-card" onsubmit="return false;" aria-label="Pay Yourself First Inputs">
+          <div class="field">
+            <label for="save-income">Monthly Take-Home Pay ($)</label>
+            <input id="save-income" type="number" min="0" max="10000000" step="100" value="4000" inputmode="decimal">
+          </div>
+          <div class="field">
+            <div class="range-label-row">
+              <label for="save-rate">Auto-Save Rate (%)</label>
+              <output id="save-rate-out" for="save-rate">10%</output>
+            </div>
+            <input id="save-rate" type="number" min="0" max="100" step="1" value="10" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="save-apy">Optional HYSA APY (%)</label>
+            <input id="save-apy" type="number" min="0" max="30" step="0.1" value="4.0" inputmode="decimal">
+          </div>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="kpi-grid kpi-grid-3">
+            <div class="kpi-box kpi-highlight">
+              <span class="kpi-label">Auto-Transfer on Payday</span>
+              <strong class="kpi-value" id="save-monthly">$400/mo</strong>
+              <span class="kpi-sub" id="save-rate-sub">10% of take-home pay</span>
+            </div>
+            <div class="kpi-box kpi-accent">
+              <span class="kpi-label">1-Year Saved</span>
+              <strong class="kpi-value" id="save-1y">$4,800</strong>
+              <span class="kpi-sub">Principal saved in 12 months</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Remaining to Spend Guilt-Free</span>
+              <strong class="kpi-value" id="save-remaining">$3,600/mo</strong>
+              <span class="kpi-sub">Bills, life, and fun money</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 class="chart-title">5-Year Projection: Cash vs. HYSA</h3>
+            <div class="bar-group">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>5-Year Principal (0% Cash)</span>
+                  <strong id="save-bar-prin-val">$24,000</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-navy" id="save-bar-prin" style="width: 90%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span id="save-bar-hysa-label">5-Year in HYSA (4.0% APY)</span>
+                  <strong id="save-bar-hysa-val">$26,520</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill bar-emerald" id="save-bar-hysa" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="insight-box" id="save-insight">Automating $400/mo builds $24,000 in 5 years — or $26,520 (+$2,520 extra interest) in a 4.0% HYSA.</p>
+        </div>
+      </div>
+
+      <div class="affiliate-slot" id="affiliate-slot-save" hidden></div>
+    </section>
+
+    <!-- Tab 4: 50% Raise Rule -->
+    <section class="tool-panel" id="panel-raise" role="tabpanel" aria-labelledby="tab-btn-raise" data-panel="raise" hidden>
+      <div class="panel-header">
+        <h2>The 50% Raise Rule Calculator</h2>
+        <p>Every time your income rises, split the raise: enjoy half now and auto-invest the other half to stop lifestyle creep.</p>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card input-card" onsubmit="return false;" aria-label="50% Raise Rule Inputs">
+          <div class="field">
+            <label for="raise-amount">Monthly After-Tax Raise ($)</label>
+            <input id="raise-amount" type="number" min="0" max="1000000" step="25" value="500" inputmode="decimal">
+          </div>
+          <div class="field">
+            <div class="range-label-row">
+              <label for="raise-share">Invest Share (%)</label>
+              <output id="raise-share-out" for="raise-share">50%</output>
+            </div>
+            <input id="raise-share" type="number" min="0" max="100" step="5" value="50" inputmode="decimal">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="raise-return">Expected Annual Return (%)</label>
+              <input id="raise-return" type="number" min="0" max="30" step="0.5" value="7.0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="raise-years">Years</label>
+              <input id="raise-years" type="number" min="1" max="50" step="1" value="10" inputmode="numeric">
+            </div>
+          </div>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="kpi-grid kpi-grid-3">
+            <div class="kpi-box">
+              <span class="kpi-label">Enjoy Lifestyle Upgrade</span>
+              <strong class="kpi-value" id="raise-enjoy">$250/mo</strong>
+              <span class="kpi-sub" id="raise-enjoy-sub">50% guilt-free upgrade</span>
+            </div>
+            <div class="kpi-box kpi-accent">
+              <span class="kpi-label">Auto-Invest Every Month</span>
+              <strong class="kpi-value" id="raise-invest">$250/mo</strong>
+              <span class="kpi-sub" id="raise-invest-sub">50% invested automatically</span>
+            </div>
+            <div class="kpi-box kpi-highlight">
+              <span class="kpi-label" id="raise-wealth-label">10-Year Projected Wealth</span>
+              <strong class="kpi-value" id="raise-wealth">$43,271</strong>
+              <span class="kpi-sub" id="raise-wealth-sub">At 7.0% annual return</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <h3 class="chart-title" id="raise-chart-title">10-Year Wealth Breakdown</h3>
+            <div class="bar-group">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Total Projected Value</span>
+                  <strong id="raise-bar-total">$43,271</strong>
+                </div>
+                <div class="stacked-track">
+                  <div class="stacked-seg bar-navy" id="raise-seg-principal" style="width: 69%;"></div>
+                  <div class="stacked-seg bar-emerald" id="raise-seg-growth" style="width: 31%;"></div>
+                </div>
+                <div class="bar-caption" id="raise-cap-breakdown">Principal $30,000 + Investment Growth $13,271</div>
+              </div>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><i class="dot dot-navy"></i>Invested Principal (<span id="raise-leg-prin">$30,000</span>)</span>
+              <span class="legend-item"><i class="dot dot-emerald"></i>Investment Growth (<span id="raise-leg-growth">$13,271</span>)</span>
+            </div>
+          </div>
+
+          <p class="insight-box" id="raise-insight">Investing $250/mo from your raise adds $30,000 in contributions plus $13,271 in growth over 10 years.</p>
+        </div>
+      </div>
+
+      <div class="affiliate-slot" id="affiliate-slot-raise" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="disclaimer">For educational purposes only. Not financial advice. All calculations are estimates for informational purposes and run locally in your browser.</p>
+      <p class="footer-meta">Clear Money Tools &middot; 100% Client-Side &middot; Zero Data Collected</p>
+    </div>
+  </footer>
+
+  <script src="assets/calculators.js"></script>
+  <script src="assets/affiliate-config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
